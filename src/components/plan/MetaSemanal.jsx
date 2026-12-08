@@ -31,8 +31,8 @@ function MetaSemanal({ minutos }) {
       />
       <p className="text-sm text-texto-suave">
         La OMS recomienda al menos {META_SEMANAL_MINUTOS} minutos semanales de actividad moderada. Cada
-        minuto de actividad vigorosa cuenta doble y las sesiones ligeras (yoga y estiramientos) no
-        suman a la meta. La semana va de lunes a domingo.
+        minuto de actividad vigorosa cuenta doble y las sesiones de intensidad ligera (por ejemplo,
+        Core, Yoga o estiramientos) no suman a la meta. La semana va de lunes a domingo.
       </p>
     </div>
   )

@@ -5,7 +5,7 @@ import { ESLOGAN, NOMBRE_SITIO } from '../config/sitio.js'
 import { ESTADOS_MOCK } from '../utils/mock.js'
 
 const EXPLICACION =
-  `${NOMBRE_SITIO} es un proyecto académico: sus entrenamientos y ejercicios son datos simulados ` +
+  `En ${NOMBRE_SITIO}, los entrenamientos y ejercicios son datos simulados ` +
   'que el navegador entrega mediante un Service Worker.'
 
 const AVISOS = {

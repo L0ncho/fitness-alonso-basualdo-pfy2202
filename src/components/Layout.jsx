@@ -59,7 +59,7 @@ function Layout() {
         </Suspense>
       </main>
       <footer className="flex flex-col items-center gap-3 border-t border-borde bg-superficie px-4 py-4 text-center text-sm text-texto-suave">
-        <p>© {anioActual} {NOMBRE_SITIO} · Proyecto académico con datos simulados</p>
+        <p>© {anioActual} {NOMBRE_SITIO} · Datos simulados</p>
         <SelectorSimulacion />
       </footer>
     </div>
