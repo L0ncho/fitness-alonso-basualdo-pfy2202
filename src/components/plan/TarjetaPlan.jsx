@@ -4,10 +4,12 @@ import Boton from '../Boton.jsx'
 import EtiquetasEntrenamiento from '../EtiquetasEntrenamiento.jsx'
 import RegistroSesion from './RegistroSesion.jsx'
 import { formatearCalorias, formatearDuracion } from '../../utils/formato.js'
+import { caloriasPorSesion, intensidad } from '../../utils/plan.js'
 
-// Un entrenamiento de Mi plan: datos por sesión, sesiones registradas y acciones.
+// Un entrenamiento de Mi plan: datos por sesión (calorías para el peso indicado e intensidad,
+// que define cuánto suma a la meta semanal), sesiones registradas y acciones.
 // Quitar pide confirmar en la misma tarjeta, porque se pierden las sesiones registradas
-function TarjetaPlan({ entrada, onRegistrar, onQuitar }) {
+function TarjetaPlan({ entrada, pesoKg, onRegistrar, onQuitar }) {
   const [confirmando, setConfirmando] = useState(false)
 
   return (
@@ -19,7 +21,8 @@ function TarjetaPlan({ entrada, onRegistrar, onQuitar }) {
         <EtiquetasEntrenamiento categoria={entrada.categoria} />
       </header>
       <p className="text-sm text-texto-suave">
-        Por sesión: {formatearDuracion(entrada.duracionMinutos)} · {formatearCalorias(entrada.calorias)}
+        Por sesión: {formatearDuracion(entrada.duracionMinutos)} ·{' '}
+        {formatearCalorias(caloriasPorSesion(entrada, pesoKg))} · intensidad {intensidad(entrada.met)}
       </p>
       <RegistroSesion titulo={entrada.titulo} sesiones={entrada.sesiones} onRegistrar={onRegistrar} />
 

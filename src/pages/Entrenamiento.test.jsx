@@ -10,6 +10,7 @@ import { registrarPeticiones } from '../test/peticiones.js'
 import { ESPERA, renderizarRuta } from '../test/renderizar.jsx'
 import { server } from '../test/servidor.js'
 import { avanzar, simularSoloFecha } from '../test/temporizadores.js'
+import { CLAVE_PESO } from '../utils/perfil.js'
 import { CLAVE_PLAN } from '../utils/plan.js'
 
 // Más que la demora máxima del mock en modo normal (900 ms)
@@ -97,6 +98,7 @@ describe('Entrenamiento', () => {
                 nivel: SALTO.nivel,
                 duracionMinutos: SALTO.duracionMinutos,
                 descripcion: SALTO.descripcion,
+                met: SALTO.met,
                 calorias: 217,
                 ejercicios: [],
               },
@@ -112,6 +114,27 @@ describe('Entrenamiento', () => {
     })
   })
 
+  describe('calorías según el peso', () => {
+    it('sin peso guardado ofrece indicarlo en Mi plan', async () => {
+      renderizarRuta('/entrenamientos/3')
+      await esperarEntrenamiento()
+      await esperarFinDeCarga()
+
+      expect(within(resumen()).getByRole('link', { name: 'Mi plan' })).toHaveAttribute('href', '/mi-plan')
+    })
+
+    it('con un peso guardado pide a la API las calorías para ese peso', async () => {
+      localStorage.setItem(CLAVE_PESO, '90')
+      renderizarRuta('/entrenamientos/3')
+      await esperarEntrenamiento()
+      await esperarFinDeCarga()
+
+      // 11,8 × 3,5 × 90 ÷ 200 × 15 = 278,775
+      expect(valorResumen('Calorías')).toHaveTextContent('279 kcal')
+      expect(within(resumen()).getByText(/para tu peso \(90 kg\)/)).toBeInTheDocument()
+    })
+  })
+
   describe('agregar a mi plan', () => {
     it('agrega el entrenamiento, lo guarda y muestra el enlace al plan', async () => {
       const { usuario } = renderizarRuta('/entrenamientos/3')
@@ -124,14 +147,14 @@ describe('Entrenamiento', () => {
       expect(within(resumen()).getByRole('link', { name: 'Ir a mi plan' })).toHaveAttribute('href', '/mi-plan')
       expect(within(resumen()).queryByRole('button', { name: 'Agregar a mi plan' })).not.toBeInTheDocument()
       expect(JSON.parse(localStorage.getItem(CLAVE_PLAN))).toEqual([
-        { id: 3, titulo: SALTO.titulo, categoria: 'cardio', duracionMinutos: 15, calorias: 217, sesiones: [] },
+        { id: 3, titulo: SALTO.titulo, categoria: 'cardio', duracionMinutos: 15, met: 11.8, sesiones: [] },
       ])
     })
 
     it('un entrenamiento que ya está en el plan se muestra así al abrirlo', async () => {
       localStorage.setItem(
         CLAVE_PLAN,
-        JSON.stringify([{ id: 3, titulo: SALTO.titulo, categoria: 'cardio', duracionMinutos: 15, calorias: 217, sesiones: [] }]),
+        JSON.stringify([{ id: 3, titulo: SALTO.titulo, categoria: 'cardio', duracionMinutos: 15, met: 11.8, sesiones: [] }]),
       )
       renderizarRuta('/entrenamientos/3')
       await esperarEntrenamiento()

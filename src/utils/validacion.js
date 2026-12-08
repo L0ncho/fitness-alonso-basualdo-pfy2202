@@ -25,6 +25,10 @@ function esEnteroNoNegativo(valor) {
   return Number.isInteger(valor) && valor >= 0
 }
 
+function esNumeroPositivo(valor) {
+  return typeof valor === 'number' && Number.isFinite(valor) && valor > 0
+}
+
 function esEnteroPositivoONulo(valor) {
   return valor === null || esEnteroPositivo(valor)
 }
@@ -67,6 +71,7 @@ function esEjercicioValido(ejercicio) {
 
 const ESQUEMA_DETALLE_ENTRENAMIENTO = {
   ...ESQUEMA_ENTRENAMIENTO_LISTADO,
+  met: esNumeroPositivo,
   calorias: esEnteroNoNegativo,
   ejercicios: (valor) => esListaDe(valor, esEjercicioValido),
 }
@@ -85,7 +90,7 @@ const ESQUEMA_ENTRADA_PLAN = {
   titulo: esTexto,
   categoria: esCategoria,
   duracionMinutos: esEnteroPositivo,
-  calorias: esEnteroNoNegativo,
+  met: esNumeroPositivo,
   sesiones: (valor) => esListaDe(valor, esFechaIso),
 }
 

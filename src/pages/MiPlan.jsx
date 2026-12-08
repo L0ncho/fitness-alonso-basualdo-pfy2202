@@ -1,17 +1,53 @@
+import { useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import Aviso from '../components/Aviso.jsx'
 import AvisoPlan from '../components/AvisoPlan.jsx'
 import TituloPagina from '../components/TituloPagina.jsx'
+import FormularioPeso from '../components/plan/FormularioPeso.jsx'
 import ResumenProgreso from '../components/plan/ResumenProgreso.jsx'
+import TarjetaPeso from '../components/plan/TarjetaPeso.jsx'
 import TarjetaPlan from '../components/plan/TarjetaPlan.jsx'
+import { usePeso } from '../hooks/usePeso.js'
 import { usePlan } from '../hooks/usePlan.js'
+import { ahora } from '../services/reloj.js'
 import { clasesEnlaceBoton } from '../styles/clases.js'
-import { resumenProgreso } from '../utils/plan.js'
+import { minutosMetaSemana, resumenProgreso } from '../utils/plan.js'
 
 // Mi plan: los entrenamientos elegidos, sus sesiones y el progreso. No consulta la API: los datos
-// están en el plan guardado en este navegador
+// están en el plan guardado en este navegador. El peso se muestra como un dato más del progreso y
+// se cambia con un formulario que se despliega bajo la fila
 function MiPlan() {
   const { plan, invalido, sinGuardar, quitar, registrarSesionHoy } = usePlan()
+  const { peso, pesoCalculo, sinGuardar: pesoSinGuardar, guardar, usarReferencia } = usePeso()
+  const [editandoPeso, setEditandoPeso] = useState(false)
+  const refBotonPeso = useRef(null)
+  const idFormularioPeso = useId()
+
+  // Al cerrar el formulario el foco vuelve al botón que lo abrió
+  function cerrarPeso() {
+    setEditandoPeso(false)
+    refBotonPeso.current?.focus()
+  }
+
+  const tarjetaPeso = (
+    <TarjetaPeso
+      peso={peso}
+      editando={editandoPeso}
+      idFormulario={idFormularioPeso}
+      refBoton={refBotonPeso}
+      onEditar={() => setEditandoPeso((abierto) => !abierto)}
+    />
+  )
+
+  const formularioPeso = editandoPeso && (
+    <FormularioPeso
+      id={idFormularioPeso}
+      peso={peso}
+      onGuardar={guardar}
+      onUsarReferencia={usarReferencia}
+      onCerrar={cerrarPeso}
+    />
+  )
 
   return (
     <section>
@@ -22,26 +58,45 @@ function MiPlan() {
         dispositivos ni navegadores.
       </p>
       <AvisoPlan invalido={invalido} sinGuardar={sinGuardar} />
+      {pesoSinGuardar && (
+        <Aviso tipo="error" titulo="No se pudo guardar tu peso">
+          Este navegador no permite guardar datos para este sitio: el peso se usará solo mientras no
+          cierres la página.
+        </Aviso>
+      )}
 
       {plan.length === 0 ? (
-        <Aviso
-          titulo="Tu plan está vacío"
-          acciones={
-            <Link to="/entrenamientos" className={clasesEnlaceBoton}>
-              Ver entrenamientos
-            </Link>
-          }
-        >
-          Abre un entrenamiento y elige «Agregar a mi plan» para empezar a registrar tus sesiones.
-        </Aviso>
+        <>
+          {/* Sin plan no hay progreso, pero el peso se puede indicar igual: lo usa el detalle */}
+          <div className="mb-6">
+            <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">{tarjetaPeso}</dl>
+            {formularioPeso}
+          </div>
+          <Aviso
+            titulo="Tu plan está vacío"
+            acciones={
+              <Link to="/entrenamientos" className={clasesEnlaceBoton}>
+                Ver entrenamientos
+              </Link>
+            }
+          >
+            Abre un entrenamiento y elige «Agregar a mi plan» para empezar a registrar tus sesiones.
+          </Aviso>
+        </>
       ) : (
         <>
-          <ResumenProgreso resumen={resumenProgreso(plan)} />
+          <ResumenProgreso
+            resumen={resumenProgreso(plan, pesoCalculo)}
+            minutosSemana={minutosMetaSemana(plan, new Date(ahora()))}
+            tarjetaPeso={tarjetaPeso}
+            formularioPeso={formularioPeso}
+          />
           <ul className="grid gap-4 md:grid-cols-2">
             {plan.map((entrada) => (
               <li key={entrada.id}>
                 <TarjetaPlan
                   entrada={entrada}
+                  pesoKg={pesoCalculo}
                   onRegistrar={() => registrarSesionHoy(entrada.id)}
                   onQuitar={() => quitar(entrada.id)}
                 />

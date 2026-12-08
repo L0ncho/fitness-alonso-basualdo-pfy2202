@@ -2,6 +2,7 @@ import {
   formatearCalorias,
   formatearDuracion,
   formatearFecha,
+  formatearPeso,
   formatearSegundos,
   formatearSeries,
   formatearSesiones,
@@ -40,6 +41,13 @@ describe('formatearCalorias', () => {
   it('agrega la unidad y separa los miles', () => {
     expect(formatearCalorias(217)).toBe('217 kcal')
     expect(formatearCalorias(1234)).toBe('1.234 kcal')
+  })
+})
+
+describe('formatearPeso', () => {
+  it('usa coma decimal y la unidad', () => {
+    expect(formatearPeso(70)).toBe('70 kg')
+    expect(formatearPeso(72.5)).toBe('72,5 kg')
   })
 })
 

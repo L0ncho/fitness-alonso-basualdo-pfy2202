@@ -9,6 +9,7 @@ import EncabezadoEntrenamiento from '../components/entrenamiento/EncabezadoEntre
 import ListaEjercicios from '../components/entrenamiento/ListaEjercicios.jsx'
 import ResumenEntrenamiento from '../components/entrenamiento/ResumenEntrenamiento.jsx'
 import { useDetalleEntrenamiento } from '../hooks/useDetalleEntrenamiento.js'
+import { usePeso } from '../hooks/usePeso.js'
 import { usePlan } from '../hooks/usePlan.js'
 import { useVolver } from '../hooks/useVolver.js'
 import { errorIdInvalido, TIPOS_ERROR } from '../utils/errores.js'
@@ -19,7 +20,8 @@ const TITULO_NO_ENCONTRADO = 'Entrenamiento no encontrado'
 
 // Ejercicios, calorías y botón de Mi plan de un entrenamiento ya validado
 function ContenidoEntrenamiento({ id }) {
-  const { datos: entrenamiento, cargando, error, reintentar } = useDetalleEntrenamiento(id)
+  const { peso, pesoCalculo } = usePeso()
+  const { datos: entrenamiento, cargando, error, reintentar } = useDetalleEntrenamiento(id, pesoCalculo)
   const { invalido, sinGuardar, estaEnPlan, agregar } = usePlan()
 
   const noEncontrado = error?.tipo === TIPOS_ERROR.noEncontrado
@@ -45,6 +47,7 @@ function ContenidoEntrenamiento({ id }) {
               <ListaEjercicios ejercicios={entrenamiento.ejercicios} />
               <ResumenEntrenamiento
                 entrenamiento={entrenamiento}
+                peso={peso}
                 enPlan={estaEnPlan(entrenamiento.id)}
                 onAgregar={() => agregar(entrenamiento)}
               />

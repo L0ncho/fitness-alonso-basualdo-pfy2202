@@ -1,4 +1,4 @@
-import { ALMACENES, guardarAlmacenamiento, leerAlmacenamiento } from './almacenamiento.js'
+import { ALMACENES, borrarAlmacenamiento, guardarAlmacenamiento, leerAlmacenamiento } from './almacenamiento.js'
 import { CLAVE_SIMULACION, guardarModoSimulacion, leerModoSimulacion, MODOS } from '../mocks/simulacion.js'
 import { crearAlmacenamiento } from '../test/almacenamiento.js'
 import { definirGlobal, sustituirGlobal } from '../test/globales.js'
@@ -30,12 +30,15 @@ function almacenamientoQueLanza() {
 // de cada prueba con restaurarGlobales
 
 describe.each([ALMACENES.local, ALMACENES.sesion])('%s', (almacen) => {
-  it('lee y guarda cuando está disponible', () => {
+  it('lee, guarda y borra cuando está disponible', () => {
     sustituirGlobal(almacen, crearAlmacenamiento())
 
     expect(guardarAlmacenamiento(almacen, 'focus-prueba', 'valor')).toBe(true)
     expect(leerAlmacenamiento(almacen, 'focus-prueba')).toBe('valor')
     expect(leerAlmacenamiento(almacen, 'focus-otra')).toBeNull()
+
+    expect(borrarAlmacenamiento(almacen, 'focus-prueba')).toBe(true)
+    expect(leerAlmacenamiento(almacen, 'focus-prueba')).toBeNull()
   })
 
   it('si leer la propiedad global lanza SecurityError: lee null y no guarda, sin lanzar', () => {
@@ -44,6 +47,7 @@ describe.each([ALMACENES.local, ALMACENES.sesion])('%s', (almacen) => {
     expect(() => globalThis[almacen]).toThrow('Access is denied')
     expect(leerAlmacenamiento(almacen, 'focus-prueba')).toBeNull()
     expect(guardarAlmacenamiento(almacen, 'focus-prueba', 'valor')).toBe(false)
+    expect(borrarAlmacenamiento(almacen, 'focus-prueba')).toBe(false)
   })
 
   it('si getItem y setItem lanzan SecurityError: lee null y no guarda, sin lanzar', () => {
@@ -51,6 +55,7 @@ describe.each([ALMACENES.local, ALMACENES.sesion])('%s', (almacen) => {
 
     expect(leerAlmacenamiento(almacen, 'focus-prueba')).toBeNull()
     expect(guardarAlmacenamiento(almacen, 'focus-prueba', 'valor')).toBe(false)
+    expect(borrarAlmacenamiento(almacen, 'focus-prueba')).toBe(false)
   })
 
   it('si no existe: lee null y no guarda', () => {
@@ -58,6 +63,7 @@ describe.each([ALMACENES.local, ALMACENES.sesion])('%s', (almacen) => {
 
     expect(leerAlmacenamiento(almacen, 'focus-prueba')).toBeNull()
     expect(guardarAlmacenamiento(almacen, 'focus-prueba', 'valor')).toBe(false)
+    expect(borrarAlmacenamiento(almacen, 'focus-prueba')).toBe(false)
   })
 })
 

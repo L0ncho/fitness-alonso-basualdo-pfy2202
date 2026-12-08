@@ -163,6 +163,7 @@ describe('validación de DetalleEntrenamiento', () => {
       nivel: 'intermedio',
       duracionMinutos: 40,
       descripcion: 'Pesas',
+      met: 3.5,
       calorias: 172,
       ejercicios: [],
       ...cambios,
@@ -343,7 +344,8 @@ describe('variablesDetalleEntrenamiento', () => {
   })
 
   it('normaliza el id como texto del entero', () => {
-    expect(variablesDetalleEntrenamiento('007')).toEqual({ id: '7' })
+    expect(variablesDetalleEntrenamiento('007')).toEqual({ id: '7', pesoKg: 70 })
+    expect(variablesDetalleEntrenamiento('7', 82.5)).toEqual({ id: '7', pesoKg: 82.5 })
   })
 })
 

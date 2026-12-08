@@ -70,7 +70,7 @@ describe('modo "sin respuesta"', () => {
         opciones: {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query: print(DETALLE_ENTRENAMIENTO), variables: { id: '1' } }),
+          body: JSON.stringify({ query: print(DETALLE_ENTRENAMIENTO), variables: { id: '1', pesoKg: 70 } }),
         },
       }),
     ],
@@ -147,11 +147,11 @@ describe('datos de entrenamientos y ejercicios', () => {
 
 describe('GraphQL: consulta DetalleEntrenamiento', () => {
   // Petición GraphQL tal como la envía un cliente: POST con la consulta en texto
-  async function consultar(id, consulta = print(DETALLE_ENTRENAMIENTO)) {
+  async function consultar(id, consulta = print(DETALLE_ENTRENAMIENTO), pesoKg = 70) {
     return fetch(ENDPOINT_GRAPHQL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query: consulta, variables: { id } }),
+      body: JSON.stringify({ query: consulta, variables: { id, pesoKg } }),
     })
   }
 
@@ -169,7 +169,7 @@ describe('GraphQL: consulta DetalleEntrenamiento', () => {
       duracionMinutos: 15,
     })
     expect(data.entrenamiento.ejercicios.map((ejercicio) => ejercicio.id)).toEqual([301, 302, 303])
-    // Solo los campos pedidos: entrenamientoId no es parte del esquema y met no se pidió
+    // Solo los campos pedidos: entrenamientoId y codigoCompendium no son parte del esquema
     expect(data.entrenamiento.ejercicios[0]).toEqual({
       id: 301,
       nombre: 'Salto con ambos pies',
@@ -179,7 +179,8 @@ describe('GraphQL: consulta DetalleEntrenamiento', () => {
       descansoSegundos: 30,
       indicacion: 'Entre 100 y 120 saltos por minuto, sobre la punta de los pies.',
     })
-    expect(data.entrenamiento).not.toHaveProperty('met')
+    expect(data.entrenamiento.met).toBe(11.8)
+    expect(data.entrenamiento).not.toHaveProperty('codigoCompendium')
   })
 
   it.each(entrenamientos.map((entrenamiento) => [entrenamiento.id, entrenamiento]))(
@@ -193,6 +194,23 @@ describe('GraphQL: consulta DetalleEntrenamiento', () => {
   it('salto de cuerda: 11,8 MET × 3,5 × 70 kg ÷ 200 × 15 min ≈ 217 kcal', async () => {
     const { data } = await (await consultar('3')).json()
     expect(data.entrenamiento.calorias).toBe(217)
+  })
+
+  it('las calorías se calculan para el peso indicado en el argumento pesoKg', async () => {
+    // 11,8 × 3,5 × 90 ÷ 200 × 15 = 278,775
+    const { data } = await (await consultar('3', print(DETALLE_ENTRENAMIENTO), 90)).json()
+    expect(data.entrenamiento.calorias).toBe(279)
+  })
+
+  it('sin el argumento pesoKg, las calorías usan el peso de referencia (70 kg)', async () => {
+    const respuesta = await consultar('3', 'query ($id: ID!) { entrenamiento(id: $id) { calorias } }')
+    expect(await respuesta.json()).toEqual({ data: { entrenamiento: { calorias: 217 } } })
+  })
+
+  it.each([10, 301, 70.25])('un peso fuera de rango o con más de un decimal (%s) responde BAD_USER_INPUT', async (peso) => {
+    const { data, errors } = await (await consultar('3', print(DETALLE_ENTRENAMIENTO), peso)).json()
+    expect(data).toEqual({ entrenamiento: null })
+    expect(errors[0]).toMatchObject({ path: ['entrenamiento', 'calorias'], extensions: { code: 'BAD_USER_INPUT' } })
   })
 
   it('responde solo los campos que pide la consulta', async () => {

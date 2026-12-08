@@ -17,10 +17,11 @@ const OPERACION = 'DetalleEntrenamiento'
 // - La política se elige una vez por visita (al entrar al entrenamiento), no en cada render.
 // - reintentar pide de nuevo al servidor; mientras tanto Apollo mantiene los datos que había.
 // - Nunca se usan los datos de otro entrenamiento (previousData) y una cancelación no es un error.
-export function useDetalleEntrenamiento(entrenamientoId) {
+// pesoKg es el peso para estimar las calorías: otro peso es otra consulta, con su propia caché
+export function useDetalleEntrenamiento(entrenamientoId, pesoKg) {
   const cliente = useApolloClient()
-  const variables = variablesDetalleEntrenamiento(entrenamientoId)
-  const idVariables = variables?.id ?? null
+  const variables = variablesDetalleEntrenamiento(entrenamientoId, pesoKg)
+  const idVariables = variables === null ? null : JSON.stringify(variables)
 
   // Política fijada al entrar al entrenamiento (ajuste de estado durante el render, sin efecto)
   const [visita, setVisita] = useState(() => ({

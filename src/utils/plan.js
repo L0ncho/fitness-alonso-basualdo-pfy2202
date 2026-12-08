@@ -1,9 +1,11 @@
 import { ALMACENES, guardarAlmacenamiento, leerAlmacenamiento } from './almacenamiento.js'
+import { calcularCalorias } from './entrenamientos.js'
 import { validarPlanGuardado } from './validacion.js'
 
 // Mi plan: los entrenamientos que el usuario eligió y las fechas de las sesiones que registró.
-// Se guarda en localStorage como JSON. Cada entrada copia los datos que muestra la página del
-// plan (título, categoría, duración y calorías), así el plan se ve sin consultar la API.
+// Se guarda en localStorage como JSON. Cada entrada copia los datos que necesita la página del
+// plan (título, categoría, duración y MET), así el plan se ve sin consultar la API. Las calorías
+// no se guardan: se calculan con el MET y el peso vigente del usuario.
 // Las funciones que cambian el plan devuelven una lista nueva y no modifican la original
 
 // La clave lleva el prefijo del sitio porque otros sitios publicados en el mismo dominio
@@ -34,11 +36,11 @@ export function estaEnPlan(plan, id) {
   return plan.some((entrada) => entrada.id === id)
 }
 
-// Agrega un entrenamiento (con sus calorías, desde el detalle) sin sesiones. Si ya estaba, no
+// Agrega un entrenamiento (desde el detalle, que trae su MET) sin sesiones. Si ya estaba, no
 // cambia nada
-export function agregarAlPlan(plan, { id, titulo, categoria, duracionMinutos, calorias }) {
+export function agregarAlPlan(plan, { id, titulo, categoria, duracionMinutos, met }) {
   if (estaEnPlan(plan, id)) return plan
-  return [...plan, { id, titulo, categoria, duracionMinutos, calorias, sesiones: [] }]
+  return [...plan, { id, titulo, categoria, duracionMinutos, met, sesiones: [] }]
 }
 
 export function quitarDelPlan(plan, id) {
@@ -53,17 +55,66 @@ export function registrarSesion(plan, id, fechaIso) {
   )
 }
 
-// Totales del plan: entrenamientos, sesiones realizadas, minutos y calorías acumuladas
-export function resumenProgreso(plan) {
+// Calorías estimadas de una sesión del entrenamiento para el peso indicado
+export function caloriasPorSesion({ met, duracionMinutos }, pesoKg) {
+  return calcularCalorias(met, duracionMinutos, pesoKg)
+}
+
+// Totales del plan: sesiones realizadas, minutos y calorías acumuladas (con el peso indicado)
+export function resumenProgreso(plan, pesoKg) {
   return plan.reduce(
-    (resumen, { duracionMinutos, calorias, sesiones }) => ({
-      entrenamientos: resumen.entrenamientos + 1,
-      sesiones: resumen.sesiones + sesiones.length,
-      minutos: resumen.minutos + duracionMinutos * sesiones.length,
-      calorias: resumen.calorias + calorias * sesiones.length,
+    (resumen, entrada) => ({
+      sesiones: resumen.sesiones + entrada.sesiones.length,
+      minutos: resumen.minutos + entrada.duracionMinutos * entrada.sesiones.length,
+      calorias: resumen.calorias + caloriasPorSesion(entrada, pesoKg) * entrada.sesiones.length,
     }),
-    { entrenamientos: 0, sesiones: 0, minutos: 0, calorias: 0 },
+    { sesiones: 0, minutos: 0, calorias: 0 },
   )
+}
+
+// Meta semanal de la Organización Mundial de la Salud para adultos: al menos 150 minutos de
+// actividad física moderada, o 75 de vigorosa; un minuto vigoroso equivale a dos moderados
+export const META_SEMANAL_MINUTOS = 150
+
+export const INTENSIDADES = {
+  ligera: 'ligera',
+  moderada: 'moderada',
+  vigorosa: 'vigorosa',
+}
+
+// Intensidad según el MET, con los cortes habituales del Compendium y la OMS: menos de 3 es
+// ligera, de 3 a menos de 6 es moderada y desde 6 es vigorosa
+export function intensidad(met) {
+  if (met < 3) return INTENSIDADES.ligera
+  return met < 6 ? INTENSIDADES.moderada : INTENSIDADES.vigorosa
+}
+
+// Minutos moderados equivalentes de una sesión: la actividad ligera no suma a la meta
+const FACTOR_META = {
+  [INTENSIDADES.ligera]: 0,
+  [INTENSIDADES.moderada]: 1,
+  [INTENSIDADES.vigorosa]: 2,
+}
+
+// Lunes (inicio de la semana) de la fecha indicada, en el día local
+function lunesDe(fecha) {
+  const lunes = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate())
+  // getDay(): 0 es domingo; la semana va de lunes a domingo
+  lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7))
+  return lunes
+}
+
+// Minutos de la semana actual (lunes a domingo de "hoy") que suman a la meta de la OMS
+export function minutosMetaSemana(plan, hoy) {
+  const lunes = lunesDe(hoy)
+  const domingo = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 6)
+  const desde = fechaIsoLocal(lunes)
+  const hasta = fechaIsoLocal(domingo)
+
+  return plan.reduce((total, entrada) => {
+    const sesionesSemana = entrada.sesiones.filter((fecha) => fecha >= desde && fecha <= hasta).length
+    return total + sesionesSemana * entrada.duracionMinutos * FACTOR_META[intensidad(entrada.met)]
+  }, 0)
 }
 
 // Fecha ISO sin hora del día local del usuario (no UTC): una sesión registrada a las 23:00 en

@@ -19,6 +19,18 @@ export function leerAlmacenamiento(almacen, clave) {
   }
 }
 
+// Devuelve true si se borró (o si no había nada que borrar)
+export function borrarAlmacenamiento(almacen, clave) {
+  try {
+    const almacenamiento = globalThis[almacen]
+    if (typeof almacenamiento?.removeItem !== 'function') return false
+    almacenamiento.removeItem(clave)
+    return true
+  } catch {
+    return false
+  }
+}
+
 // Devuelve true si se guardó
 export function guardarAlmacenamiento(almacen, clave, valor) {
   try {

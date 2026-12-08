@@ -21,7 +21,7 @@ const POR_REPETICIONES = {
 
 const POR_TIEMPO = { ...POR_REPETICIONES, id: 601, nombre: 'Plancha', repeticiones: null, duracionSegundos: 40 }
 
-const DETALLE = { ...ENTRENAMIENTO, calorias: 202, ejercicios: [POR_REPETICIONES, POR_TIEMPO] }
+const DETALLE = { ...ENTRENAMIENTO, met: 5.5, calorias: 202, ejercicios: [POR_REPETICIONES, POR_TIEMPO] }
 
 describe('validarListadoEntrenamientos', () => {
   it('acepta una lista válida, también vacía', () => {
@@ -64,6 +64,8 @@ describe('validarDetalleEntrenamiento', () => {
   it.each([
     ['null', null],
     ['una lista', [DETALLE]],
+    ['sin MET', { ...DETALLE, met: undefined }],
+    ['un MET cero', { ...DETALLE, met: 0 }],
     ['calorías negativas', { ...DETALLE, calorias: -1 }],
     ['calorías en texto', { ...DETALLE, calorias: '202' }],
     ['ejercicios null', { ...DETALLE, ejercicios: null }],
@@ -84,7 +86,7 @@ describe('validarPlanGuardado', () => {
     titulo: 'Salto de cuerda',
     categoria: 'cardio',
     duracionMinutos: 15,
-    calorias: 217,
+    met: 11.8,
     sesiones: ['2026-12-08', '2026-12-10'],
   }
 
@@ -101,7 +103,8 @@ describe('validarPlanGuardado', () => {
     ['una fecha con hora', [{ ...ENTRADA, sesiones: ['2026-12-08T10:00:00Z'] }]],
     ['una fecha que no existe', [{ ...ENTRADA, sesiones: ['2026-02-30'] }]],
     ['una fecha en otro formato', [{ ...ENTRADA, sesiones: ['08-12-2026'] }]],
-    ['calorías en texto', [{ ...ENTRADA, calorias: '217' }]],
+    ['el MET en texto', [{ ...ENTRADA, met: '11.8' }]],
+    ['sin MET (un plan guardado con otra forma)', [{ ...ENTRADA, met: undefined }]],
     ['una categoría desconocida', [{ ...ENTRADA, categoria: 'natacion' }]],
   ])('rechaza un plan con %s', (_caso, plan) => {
     expect(validarPlanGuardado(plan)).toBe(false)

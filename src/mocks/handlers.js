@@ -2,8 +2,9 @@ import { delay, graphql, http, HttpResponse } from 'msw'
 import { ejercicios, entrenamientos } from './datos.js'
 import { leerModoSimulacion, MODOS } from './simulacion.js'
 import { BASE_URL } from '../config/entorno.js'
-import { calcularCalorias } from '../utils/entrenamientos.js'
+import { calcularCalorias, PESO_REFERENCIA_KG } from '../utils/entrenamientos.js'
 import { convertirEntero } from '../utils/ids.js'
+import { esPesoValido } from '../utils/perfil.js'
 
 // Rutas relativas a la base del sitio, para que funcionen también en GitHub Pages
 export const API = `${BASE_URL}api`
@@ -92,8 +93,8 @@ const ESQUEMA = `
     descripcion: String!
     "Intensidad de la actividad según el Compendium of Physical Activities (2024)"
     met: Float!
-    "Calorías estimadas para una persona de 70 kg: MET × 3,5 × peso ÷ 200 × minutos"
-    calorias: Int!
+    "Calorías estimadas para el peso indicado (por defecto, el de referencia): MET × 3,5 × peso ÷ 200 × minutos"
+    calorias(pesoKg: Float = ${PESO_REFERENCIA_KG}): Int!
     ejercicios: [Ejercicio!]!
   }
 
@@ -130,7 +131,15 @@ function crearRaiz(GraphQLError) {
 
       return {
         ...entrenamiento,
-        calorias: calcularCalorias(entrenamiento.met, entrenamiento.duracionMinutos),
+        // Campo con argumento: graphql-js llama a la función con los argumentos de la consulta
+        calorias({ pesoKg }) {
+          if (!esPesoValido(pesoKg)) {
+            throw new GraphQLError(`El peso «${pesoKg}» no es válido.`, {
+              extensions: { code: 'BAD_USER_INPUT' },
+            })
+          }
+          return calcularCalorias(entrenamiento.met, entrenamiento.duracionMinutos, pesoKg)
+        },
         ejercicios: () => ejercicios.filter((ejercicio) => ejercicio.entrenamientoId === id),
       }
     },

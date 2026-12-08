@@ -2,11 +2,12 @@ import { useId } from 'react'
 import { Link } from 'react-router'
 import Boton from '../Boton.jsx'
 import { PESO_REFERENCIA_KG } from '../../utils/entrenamientos.js'
-import { formatearCalorias, formatearDuracion } from '../../utils/formato.js'
+import { formatearCalorias, formatearDuracion, formatearPeso } from '../../utils/formato.js'
 
 // Resumen del entrenamiento junto a los ejercicios: duración, calorías estimadas y el botón para
-// agregarlo a Mi plan. Si ya está en el plan, el botón se reemplaza por el enlace al plan
-function ResumenEntrenamiento({ entrenamiento, enPlan, onAgregar }) {
+// agregarlo a Mi plan. Si ya está en el plan, el botón se reemplaza por el enlace al plan.
+// peso: el que indicó el usuario, o null (entonces las calorías son para el peso de referencia)
+function ResumenEntrenamiento({ entrenamiento, peso, enPlan, onAgregar }) {
   const idTitulo = useId()
 
   return (
@@ -24,8 +25,14 @@ function ResumenEntrenamiento({ entrenamiento, enPlan, onAgregar }) {
         <dd className="font-semibold text-acento">{formatearCalorias(entrenamiento.calorias)}</dd>
       </dl>
       <p className="mb-4 text-sm text-texto-suave">
-        Calorías estimadas para una persona de {PESO_REFERENCIA_KG} kg, según la intensidad de la
-        actividad.
+        {peso === null ? (
+          <>
+            Calorías estimadas para una persona de {formatearPeso(PESO_REFERENCIA_KG)}, según la
+            intensidad de la actividad. Puedes indicar tu peso en <Link to="/mi-plan">Mi plan</Link>.
+          </>
+        ) : (
+          <>Calorías estimadas para tu peso ({formatearPeso(peso)}), según la intensidad de la actividad.</>
+        )}
       </p>
       {/* La región anuncia el cambio al agregar el entrenamiento al plan */}
       <div aria-live="polite">

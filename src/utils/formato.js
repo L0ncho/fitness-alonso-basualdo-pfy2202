@@ -37,6 +37,11 @@ export function formatearCalorias(calorias) {
   return `${formatoNumero.format(calorias)} kcal`
 }
 
+// Peso en kg con coma decimal: 72.5 → "72,5 kg", 70 → "70 kg"
+export function formatearPeso(peso) {
+  return `${formatoNumero.format(peso)} kg`
+}
+
 // Series de un ejercicio, por repeticiones o por tiempo:
 // (4, 10, null) → "4 × 10 repeticiones", (3, null, 40) → "3 × 40 s", (1, null, 1200) → "1 × 20 min"
 export function formatearSeries(series, repeticiones, duracionSegundos) {
