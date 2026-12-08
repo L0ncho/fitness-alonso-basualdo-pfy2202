@@ -4,7 +4,7 @@ name: Integración continua
 
 on:
   # Cada push, en cualquier rama salvo gh-pages: esa rama tiene solo el sitio compilado (sin
-  # package.json), y npm run deploy también publica los archivos que empiezan con punto
+  # package.json ni dependencias), así que el flujo no podría ejecutarse en ella
   push:
     branches-ignore: [gh-pages]
   # Cada pull request hacia main

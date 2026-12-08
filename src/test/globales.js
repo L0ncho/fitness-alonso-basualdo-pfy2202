@@ -1,5 +1,5 @@
 // Reemplazo temporal de propiedades globales (localStorage, sessionStorage, window, document...),
-// equivalente a vi.stubGlobal de Vitest, que Jest no trae. El setup llama a restaurarGlobales
+// que Jest no ofrece de forma directa. El setup llama a restaurarGlobales
 // después de cada prueba: cada propiedad vuelve a su descriptor original o, si no existía como
 // propiedad propia de globalThis, se borra y reaparece la heredada (por ejemplo, la de jsdom)
 

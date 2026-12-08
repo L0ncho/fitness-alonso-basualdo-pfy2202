@@ -1,6 +1,6 @@
 import { act } from '@testing-library/react'
 
-// APIs de tiempo que Jest puede simular. Jest no tiene la opción toFake de Vitest: se indica
+// APIs de tiempo que Jest puede simular. Jest no permite elegir cuáles simular: se indica
 // cuáles no simular (doNotFake)
 const APIS_SIMULABLES = [
   'Date',
