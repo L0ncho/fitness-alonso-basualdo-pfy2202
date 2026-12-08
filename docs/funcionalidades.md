@@ -60,7 +60,7 @@ Cómo comprobarlo: agregar un entrenamiento, registrar una sesión, indicar un p
 
 ## Pruebas y calidad
 
-- 513 pruebas automatizadas con Jest, React Testing Library y MSW, con 98,8 % de statements cubiertos.
+- 513 pruebas automatizadas con Jest, React Testing Library y MSW, con 98,83 % de statements cubiertos.
 - 14 pruebas end-to-end con Cypress sobre el build, en un navegador real.
 - ESLint con reglas por entorno y reglas propias del proyecto; corrección automática al guardar en VS Code.
 - Integración continua con lint, Jest y Cypress en cada push.

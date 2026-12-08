@@ -148,7 +148,7 @@ El selector "Simulación de la API" del pie guarda el modo en `sessionStorage` (
 
 ## Datos
 
-- 11 entrenamientos en las cuatro categorías y los tres niveles, con 3 a 5 ejercicios cada uno (41 en total).
+- 11 entrenamientos en las cuatro categorías y los tres niveles, con 3 a 5 ejercicios cada uno (42 en total).
 - Cada ejercicio se mide por repeticiones o por tiempo, nunca por ambos. La caminata y el trote son bloques continuos cuya duración suma la del entrenamiento.
 - Cada entrenamiento guarda su `met` y su `codigoCompendium`; el código no forma parte del esquema.
 

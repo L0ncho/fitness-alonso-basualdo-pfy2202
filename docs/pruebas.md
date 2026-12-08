@@ -5,7 +5,7 @@
 | Capa | Herramientas | Cantidad | Resultado |
 | --- | --- | --- | --- |
 | Unitarias e integradas | Jest, React Testing Library, MSW | 513 pruebas en 37 archivos | Todas aprobadas |
-| Cobertura | Jest | 98,8 % statements · 96,77 % branches · 98,77 % functions · 99,5 % lines | Sobre el umbral (90 % y 80 % en branches) |
+| Cobertura | Jest | 98,83 % statements · 96,83 % branches · 98,8 % functions · 99,51 % lines | Sobre el umbral (90 % y 80 % en branches) |
 | End-to-end | Cypress sobre el build | 14 pruebas en 6 archivos | Todas aprobadas |
 | Linting | ESLint | Todo el proyecto | Sin errores ni advertencias |
 | Integración continua | GitHub Actions | Lint, Jest y Cypress en cada push | Ver la insignia del README |
@@ -73,10 +73,10 @@ Cada página prueba su caso de éxito y sus casos de error: servidor caído, sin
 | `pages/Entrenamiento.test.jsx` | 19 | Detalle, calorías según el peso, agregar al plan, inexistente, errores, tiempo límite y caché |
 | `pages/MiPlan.test.jsx` | 19 | Plan vacío, sesiones, meta semanal, peso (abrir, guardar, cancelar, error), quitar y almacenamiento |
 | `pages/Entrenamientos.test.jsx` | 16 | Listado, filtro en la URL, errores, tiempo límite, caché y cancelación |
+| `utils/ids.test.js` | 18 | Conversión de ids de la URL |
 | `utils/consulta.test.js` | 15 | Estado derivado de REST y GraphQL y política de caché |
 | `utils/almacenamiento.test.js` | 14 | Leer, guardar y borrar con almacenamiento disponible, bloqueado o inexistente |
 | `utils/formato.test.js` | 14 | Fechas, duraciones, calorías, peso y series |
-| `utils/ids.test.js` | 18 | Conversión de ids de la URL |
 | `services/entrenamientos.test.js` | 10 | Servicio del listado contra el manejador real |
 | `hooks/useConsulta.test.jsx` | 8 | Hook de consultas REST |
 | `services/tiempoLimite.test.js` | 8 | Tiempo límite de las peticiones |
@@ -96,7 +96,7 @@ Cada página prueba su caso de éxito y sus casos de error: servidor caído, sin
 
 | Statements | Branches | Functions | Lines |
 | --- | --- | --- | --- |
-| 98,8 % | 96,77 % | 98,77 % | 99,5 % |
+| 98,83 % | 96,83 % | 98,8 % | 99,51 % |
 
 El umbral está en `jest.config.cjs` (90 % en statements, functions y lines; 80 % en branches) y hace fallar el comando si baja. Se excluyen solo el arranque del navegador (`main.jsx`, `mocks/browser.js`), `config/entorno.js` (Jest lo reemplaza) y los archivos de prueba.
 
@@ -178,4 +178,6 @@ Pruebas manuales sobre el sitio publicado (https://l0ncho.github.io/fitness-alon
 | El botón del tema decía siempre "Modo oscuro" y marcaba el estado solo con el color, lo que confundía al verlo | Revisión de la interfaz | El botón dice el modo al que cambia ("Modo oscuro" o "Modo claro") y deja de usar `aria-pressed`, que no corresponde cuando el nombre cambia |
 | La parte vacía de la barra de la meta semanal se veía gris oscuro (estilo del navegador) | Revisión de la interfaz | Colores propios del tema para el fondo y el avance, en Chrome, Safari y Firefox |
 | El formulario del peso ocupaba mucho espacio estando siempre abierto | Revisión de la interfaz | El peso es una tarjeta del progreso y el formulario se despliega solo al usarlo, con el foco gestionado |
+| Al pulsar "Agregar a mi plan", "Quitar del plan", "Cancelar" o "Sí, quitar", el botón desaparecía y el foco del teclado se perdía | Revisión del código | El foco pasa al control que reemplaza al botón ("Ir a mi plan", "Sí, quitar", "Quitar del plan") o, al quitar un entrenamiento, al título de la página. Las pruebas lo verifican |
+| El error del peso no se anunciaba en los lectores de pantalla | Revisión del código | El mensaje lleva `role="alert"` además de estar asociado al campo |
 | Una prueba esperaba encontrar "Categoría: Cardio" como un solo texto, pero el prefijo para lectores de pantalla va en un elemento aparte | Jest | La prueba busca el texto en el contenido de la página (`toHaveTextContent`) en lugar de un solo nodo |
