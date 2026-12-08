@@ -13,6 +13,15 @@ export default defineConfig([
   {
     files: ['**/*.{js,jsx,cjs,mjs}'],
     extends: [js.configs.recommended],
+    rules: {
+      // Las respuestas de la API se validan comparando valores: == convierte tipos sin avisar
+      // ("3" == 3) y dejaría pasar datos con el tipo equivocado
+      eqeqeq: ['error', 'always'],
+      // const deja explícito qué valores no se reasignan; var tiene alcance de función y se
+      // eleva, lo que provoca errores difíciles de ver
+      'prefer-const': 'error',
+      'no-var': 'error',
+    },
   },
   // Aplicación: corre en el navegador y usa React
   {
@@ -21,6 +30,12 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
+    },
+    rules: {
+      // La aplicación informa los errores esperados con console.error y console.warn (por
+      // ejemplo, cuando no inicia la API simulada); un console.log de depuración no debe
+      // llegar al sitio publicado
+      'no-console': ['error', { allow: ['warn', 'error'] }],
     },
   },
   // Pruebas de Jest y su configuración común: globales de Jest (describe, it, expect, jest...)
