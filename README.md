@@ -31,7 +31,7 @@ Un recorrido por el sitio publicado para ver sus funciones en unos minutos. Conv
 | Navegación | React Router con carga diferida, Volver seguro, filtro en la URL, página 404 y recarga en rutas internas | [Detalle](docs/funcionalidades.md#navegación) · [`AppRoutes.jsx`](src/routes/AppRoutes.jsx), [`useVolver.js`](src/hooks/useVolver.js) |
 | Organización y estado | Capas separadas, componentes y funciones compartidos, estado derivado, estado en la URL y en `localStorage` | [Detalle](docs/funcionalidades.md#organización-y-estado) · [estructura](#estructura) |
 | Publicación en GitHub Pages | Base de la subcarpeta, `404.html` y worker de MSW registrado con la base | [Detalle](docs/funcionalidades.md#publicación-en-github-pages) · [`vite.config.js`](vite.config.js), [`package.json`](package.json) |
-| Pruebas y calidad | 513 pruebas con Jest, React Testing Library y MSW (98,8 % de statements); 14 pruebas end-to-end con Cypress sobre el build; ESLint con reglas propias; integración continua con lint, Jest y Cypress | [Detalle](docs/funcionalidades.md#pruebas-y-calidad) · [pruebas](docs/pruebas.md), [`cypress/e2e`](cypress/e2e), [`ci.yml`](.github/workflows/ci.yml) |
+| Pruebas y calidad | 513 pruebas con Jest, React Testing Library y MSW (98,83 % de statements); 14 pruebas end-to-end con Cypress sobre el build; ESLint con reglas propias; integración continua con lint, Jest y Cypress | [Detalle](docs/funcionalidades.md#pruebas-y-calidad) · [pruebas](docs/pruebas.md), [`cypress/e2e`](cypress/e2e), [`ci.yml`](.github/workflows/ci.yml) |
 
 ## Alcance
 
@@ -76,7 +76,7 @@ npm run preview       # sirve dist/ con la misma base que GitHub Pages
 npm run deploy        # compila y publica dist/ en la rama gh-pages
 ```
 
-Cobertura actual: **98,8 %** de statements, **96,77 %** de branches, **98,77 %** de functions y **99,5 %** de lines (umbral: 90 % y 80 % en branches). Detalle en [pruebas](docs/pruebas.md#cobertura).
+Cobertura actual: **98,83 %** de statements, **96,83 %** de branches, **98,8 %** de functions y **99,51 %** de lines (umbral: 90 % y 80 % en branches). Detalle en [pruebas](docs/pruebas.md#cobertura).
 
 ## Estructura
 

@@ -25,7 +25,7 @@ module.exports = {
     '\\.css$': '<rootDir>/src/test/estilos.js',
   },
 
-  // Igual que Vitest: no se simulan queueMicrotask ni process.nextTick. clienteHttp difiere el
+  // No se simulan queueMicrotask ni process.nextTick: clienteHttp difiere el
   // abort con queueMicrotask (doble efecto de StrictMode) y MSW e undici usan nextTick
   fakeTimers: { doNotFake: ['nextTick', 'queueMicrotask'] },
 
