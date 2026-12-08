@@ -25,9 +25,11 @@ function BotonTema() {
     guardarTema(nuevoTema)
   }
 
+  // El texto dice el tema al que se cambia. Por eso no lleva aria-pressed: un botón alternable
+  // debe mantener su nombre y anunciar el estado; aquí el nombre ya cambia con el estado
   return (
-    <Boton variante="encabezado" tamano="compacto" aria-pressed={oscuro} onClick={alternar}>
-      Modo oscuro
+    <Boton variante="encabezado" tamano="compacto" onClick={alternar}>
+      {oscuro ? 'Modo claro' : 'Modo oscuro'}
     </Boton>
   )
 }

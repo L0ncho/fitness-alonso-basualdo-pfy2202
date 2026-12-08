@@ -19,26 +19,27 @@ afterEach(() => {
 })
 
 describe('BotonTema', () => {
-  it('sin preferencia guardada y con el sistema en modo claro, parte en claro', () => {
+  it('sin preferencia guardada y con el sistema en modo claro, parte en claro y ofrece el modo oscuro', () => {
     render(<BotonTema />)
 
-    expect(screen.getByRole('button', { name: 'Modo oscuro', pressed: false })).toBeInTheDocument()
+    const boton = screen.getByRole('button', { name: 'Modo oscuro' })
+    expect(boton).not.toHaveAttribute('aria-pressed')
     expect(document.documentElement).toHaveAttribute('data-tema', TEMAS.claro)
     expect(localStorage.getItem(CLAVE_TEMA)).toBeNull()
   })
 
-  it('alterna entre oscuro y claro, actualiza el documento y guarda la elección', async () => {
+  it('alterna entre oscuro y claro, cambia su texto, actualiza el documento y guarda la elección', async () => {
     const usuario = userEvent.setup()
     render(<BotonTema />)
     const boton = screen.getByRole('button', { name: 'Modo oscuro' })
 
     await usuario.click(boton)
-    expect(boton).toHaveAttribute('aria-pressed', 'true')
+    expect(boton).toHaveAccessibleName('Modo claro')
     expect(document.documentElement).toHaveAttribute('data-tema', TEMAS.oscuro)
     expect(localStorage.getItem(CLAVE_TEMA)).toBe(TEMAS.oscuro)
 
     await usuario.click(boton)
-    expect(boton).toHaveAttribute('aria-pressed', 'false')
+    expect(boton).toHaveAccessibleName('Modo oscuro')
     expect(document.documentElement).toHaveAttribute('data-tema', TEMAS.claro)
     expect(localStorage.getItem(CLAVE_TEMA)).toBe(TEMAS.claro)
   })
@@ -48,7 +49,7 @@ describe('BotonTema', () => {
 
     render(<BotonTema />)
 
-    expect(screen.getByRole('button', { name: 'Modo oscuro', pressed: true })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Modo claro' })).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('data-tema', TEMAS.oscuro)
   })
 
@@ -57,7 +58,7 @@ describe('BotonTema', () => {
 
     render(<BotonTema />)
 
-    expect(screen.getByRole('button', { name: 'Modo oscuro', pressed: true })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Modo claro' })).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('data-tema', TEMAS.oscuro)
     expect(localStorage.getItem(CLAVE_TEMA)).toBeNull()
   })
@@ -68,7 +69,7 @@ describe('BotonTema', () => {
 
     render(<BotonTema />)
 
-    expect(screen.getByRole('button', { name: 'Modo oscuro', pressed: false })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Modo oscuro' })).toBeInTheDocument()
     expect(document.documentElement).toHaveAttribute('data-tema', TEMAS.claro)
   })
 })
