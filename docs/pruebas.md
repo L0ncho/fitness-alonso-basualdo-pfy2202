@@ -9,7 +9,7 @@
 | End-to-end | Cypress sobre el build | 14 pruebas en 6 archivos | Todas aprobadas |
 | Linting | ESLint | Todo el proyecto | Sin errores ni advertencias |
 | Integración continua | GitHub Actions | Lint, Jest y Cypress en cada push | Ver la insignia del README |
-| Manual | Chrome y Safari | 15 casos | Ver la [matriz](#matriz-de-pruebas-en-navegadores) |
+| Manual | Chrome y Safari | 15 casos en 3 navegadores | Todos aprobados el 08-12-2026 ([matriz](#matriz-de-pruebas-en-navegadores)) |
 
 ## Índice
 
@@ -149,25 +149,25 @@ Se comprobó también el caso negativo: con una prueba modificada para fallar, `
 
 Pruebas manuales sobre el sitio publicado (https://l0ncho.github.io/fitness-alonso-basualdo-pfy2202/) en Chrome de escritorio, Chrome a 360 px y Safari en iPhone.
 
-**Pendiente de ejecutar sobre el sitio publicado.** La fecha y las versiones de los navegadores se registran al realizarla.
+Realizada el **08-12-2026** con Chrome 158.0.8127.108 en Windows 11 (escritorio y vista de 360 px) y Safari en iPhone con iOS 27.2.1. Los 15 casos se aprobaron en los tres navegadores.
 
 | # | Caso | Chrome escritorio | Chrome 360 px | Safari iPhone |
 | --- | --- | --- | --- | --- |
-| 1 | Inicio carga con la API simulada activa | Pendiente | Pendiente | Pendiente |
-| 2 | Listado de 11 entrenamientos con categoría, nivel y duración | Pendiente | Pendiente | Pendiente |
-| 3 | Filtro por categoría y recarga con el filtro | Pendiente | Pendiente | Pendiente |
-| 4 | Detalle con ejercicios y calorías | Pendiente | Pendiente | Pendiente |
-| 5 | Volver regresa al listado | Pendiente | Pendiente | Pendiente |
-| 6 | Agregar a mi plan y ver "Está en tu plan" | Pendiente | Pendiente | Pendiente |
-| 7 | Registrar sesión: progreso y meta semanal | Pendiente | Pendiente | Pendiente |
-| 8 | Recargar Mi plan conserva plan y sesiones | Pendiente | Pendiente | Pendiente |
-| 9 | Indicar peso y ver las calorías recalculadas en plan y detalle | Pendiente | Pendiente | Pendiente |
-| 10 | Peso inválido muestra el error junto al campo | Pendiente | Pendiente | Pendiente |
-| 11 | Quitar del plan con confirmación | Pendiente | Pendiente | Pendiente |
-| 12 | Error del servidor y Reintentar | Pendiente | Pendiente | Pendiente |
-| 13 | Entrenamiento inexistente e id inválido | Pendiente | Pendiente | Pendiente |
-| 14 | Página 404 y recarga en ruta interna | Pendiente | Pendiente | Pendiente |
-| 15 | Tema oscuro que se mantiene al recargar | Pendiente | Pendiente | Pendiente |
+| 1 | Inicio carga con la API simulada activa | Aprobado | Aprobado | Aprobado |
+| 2 | Listado de 11 entrenamientos con categoría, nivel y duración | Aprobado | Aprobado | Aprobado |
+| 3 | Filtro por categoría y recarga con el filtro | Aprobado | Aprobado | Aprobado |
+| 4 | Detalle con ejercicios y calorías | Aprobado | Aprobado | Aprobado |
+| 5 | Volver regresa al listado | Aprobado | Aprobado | Aprobado |
+| 6 | Agregar a mi plan y ver "Está en tu plan" | Aprobado | Aprobado | Aprobado |
+| 7 | Registrar sesión: progreso y meta semanal | Aprobado | Aprobado | Aprobado |
+| 8 | Recargar Mi plan conserva plan y sesiones | Aprobado | Aprobado | Aprobado |
+| 9 | Indicar peso y ver las calorías recalculadas en plan y detalle | Aprobado | Aprobado | Aprobado |
+| 10 | Peso inválido muestra el error junto al campo | Aprobado | Aprobado | Aprobado |
+| 11 | Quitar del plan con confirmación | Aprobado | Aprobado | Aprobado |
+| 12 | Error del servidor y Reintentar | Aprobado | Aprobado | Aprobado |
+| 13 | Entrenamiento inexistente e id inválido | Aprobado | Aprobado | Aprobado |
+| 14 | Página 404 y recarga en ruta interna | Aprobado | Aprobado | Aprobado |
+| 15 | Tema oscuro que se mantiene al recargar | Aprobado | Aprobado | Aprobado |
 
 ## Errores encontrados y corregidos
 
