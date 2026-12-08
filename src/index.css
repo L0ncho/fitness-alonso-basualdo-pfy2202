@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Variante dark: sigue a data-tema="oscuro" en <html> (BotonTema e index.html) y no al
+   sistema operativo. Solo para casos excepcionales: el tema se resuelve con variables */
+@custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
+
+/* Variables globales: verde y negro carbón. Tema claro con verde esmeralda oscuro como primario y
+   ámbar oscuro como acento para destacar las calorías. Los pares texto/fondo superan 4,5:1 en ambos temas */
+@theme static {
+  /* Títulos: sans redondeada del sistema (macOS/iOS) o Segoe UI Variable Display (Windows) */
+  --font-titulos: ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', 'Segoe UI', system-ui,
+    sans-serif;
+
+  --color-primario: #047857;
+  --color-primario-oscuro: #065f46;
+  --color-sobre-primario: #ffffff;
+  --color-acento: #92400e;
+  --color-texto: #101714;
+  --color-texto-suave: #4b5a52;
+  --color-fondo: #f2f7f3;
+  --color-superficie: #ffffff;
+  --color-borde: #cfded5;
+  --color-exito: #166534;
+  --color-alerta: #a33f0b;
+  --color-peligro: #b42318;
+}
+
+@layer base {
+  /* Valores base del tema claro. Va antes del tema oscuro: ambos selectores tienen la
+     misma especificidad y aplican a <html>, así que el que va después gana */
+  :root {
+    color-scheme: light;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+  }
+
+  /* Tema oscuro: fondo negro carbón con verde lima. Se redefinen las variables y todas las
+     utilidades se adaptan solas. primario se aclara y sobre-primario pasa a ser oscuro; primario-oscuro actúa como
+     color de énfasis (títulos y hover). Todos los pares de texto superan 4,5:1.
+     Debe ir después de :root para que su color-scheme: dark prevalezca */
+  [data-tema="oscuro"] {
+    color-scheme: dark;
+    --color-primario: #a3e635;
+    --color-primario-oscuro: #d9f99d;
+    --color-sobre-primario: #0b0f0d;
+    --color-acento: #fbbf24;
+    --color-texto: #e8f0ea;
+    --color-texto-suave: #a7b5ad;
+    --color-fondo: #0b0f0d;
+    --color-superficie: #151b18;
+    --color-borde: #2c3832;
+    --color-exito: #86efac;
+    --color-alerta: #f8a86e;
+    --color-peligro: #f6a197;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1,
+  h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-titulos);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-primario-oscuro);
+  }
+
+  h1 {
+    font-size: 1.75rem;
+
+    @variant md {
+      font-size: 2.25rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.3rem;
+
+    @variant md {
+      font-size: 1.5rem;
+    }
+  }
+
+  a {
+    color: var(--color-primario);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: var(--color-primario-oscuro);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 2px;
+  }
+}
