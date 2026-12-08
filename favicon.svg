@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Focus</title>
+  <rect width="64" height="64" rx="14" fill="#047857"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 31 C 10 50, 54 50, 48 31" stroke="#a3e635" stroke-width="3"/>
+    <circle cx="32" cy="13" r="5" fill="#ffffff" stroke="none"/>
+    <path d="M32 20 V 35" stroke-width="5"/>
+    <path d="M32 23 L 22 29 L 16 31 M32 23 L 42 29 L 48 31" stroke-width="4"/>
+    <path d="M32 35 L 26 41 L 29 46 M32 35 L 38 41 L 35 46" stroke-width="4"/>
+  </g>
+</svg>
