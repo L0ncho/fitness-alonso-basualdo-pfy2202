@@ -15,7 +15,7 @@ function Inicio() {
         completes y sigue tu progreso.
       </p>
       <Link to="/entrenamientos" className={clasesEnlaceBoton}>
-        Ver entrenamientos
+        Explorar entrenamientos
       </Link>
     </section>
   )
