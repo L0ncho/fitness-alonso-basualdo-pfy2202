@@ -77,7 +77,7 @@ function FormularioPeso({ id, peso, onGuardar, onUsarReferencia, onCerrar }) {
         </Boton>
       </div>
       {error && (
-        <p id={idError} className="mt-2 font-semibold text-peligro">
+        <p id={idError} role="alert" className="mt-2 font-semibold text-peligro">
           {error}
         </p>
       )}

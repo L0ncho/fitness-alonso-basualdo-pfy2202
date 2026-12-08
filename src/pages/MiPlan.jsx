@@ -21,12 +21,19 @@ function MiPlan() {
   const { peso, pesoCalculo, sinGuardar: pesoSinGuardar, guardar, usarReferencia } = usePeso()
   const [editandoPeso, setEditandoPeso] = useState(false)
   const refBotonPeso = useRef(null)
+  const refTitulo = useRef(null)
   const idFormularioPeso = useId()
 
   // Al cerrar el formulario el foco vuelve al botón que lo abrió
   function cerrarPeso() {
     setEditandoPeso(false)
     refBotonPeso.current?.focus()
+  }
+
+  // Al quitar un entrenamiento su tarjeta desaparece: el foco pasa al título de la página
+  function quitarEntrenamiento(id) {
+    quitar(id)
+    refTitulo.current?.focus()
   }
 
   const tarjetaPeso = (
@@ -52,7 +59,9 @@ function MiPlan() {
   return (
     <section>
       <TituloPagina texto="Mi plan" />
-      <h1>Mi plan</h1>
+      <h1 ref={refTitulo} tabIndex={-1}>
+        Mi plan
+      </h1>
       <p className="mb-6 max-w-[65ch] text-texto-suave">
         Tu plan se guarda en este navegador: no necesitas una cuenta, pero no se comparte con otros
         dispositivos ni navegadores.
@@ -98,7 +107,7 @@ function MiPlan() {
                   entrada={entrada}
                   pesoKg={pesoCalculo}
                   onRegistrar={() => registrarSesionHoy(entrada.id)}
-                  onQuitar={() => quitar(entrada.id)}
+                  onQuitar={() => quitarEntrenamiento(entrada.id)}
                 />
               </li>
             ))}

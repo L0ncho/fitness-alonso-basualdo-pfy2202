@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { Link } from 'react-router'
 import Boton from '../Boton.jsx'
 import { PESO_REFERENCIA_KG } from '../../utils/entrenamientos.js'
@@ -9,6 +9,18 @@ import { formatearCalorias, formatearDuracion, formatearPeso } from '../../utils
 // peso: el que indicó el usuario, o null (entonces las calorías son para el peso de referencia)
 function ResumenEntrenamiento({ entrenamiento, peso, enPlan, onAgregar }) {
   const idTitulo = useId()
+  const refEnlacePlan = useRef(null)
+  const moverFoco = useRef(false)
+
+  // Al agregar, el botón desaparece: el foco pasa al enlace "Ir a mi plan" que lo reemplaza
+  useEffect(() => {
+    if (moverFoco.current && enPlan) refEnlacePlan.current?.focus()
+  }, [enPlan])
+
+  function agregar() {
+    moverFoco.current = true
+    onAgregar()
+  }
 
   return (
     <aside
@@ -39,10 +51,12 @@ function ResumenEntrenamiento({ entrenamiento, peso, enPlan, onAgregar }) {
         {enPlan ? (
           <p className="text-texto">
             <span className="font-semibold text-exito">Está en tu plan.</span>{' '}
-            <Link to="/mi-plan">Ir a mi plan</Link>
+            <Link ref={refEnlacePlan} to="/mi-plan">
+              Ir a mi plan
+            </Link>
           </p>
         ) : (
-          <Boton onClick={onAgregar} className="w-full">
+          <Boton onClick={agregar} className="w-full">
             Agregar a mi plan
           </Boton>
         )}

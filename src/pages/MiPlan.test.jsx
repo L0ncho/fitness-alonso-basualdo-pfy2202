@@ -191,6 +191,7 @@ describe('Mi plan', () => {
       await usuario.click(screen.getByRole('button', { name: 'Guardar' }))
 
       expect(campoPeso()).toHaveAttribute('aria-invalid', 'true')
+      expect(screen.getByRole('alert')).toHaveTextContent('Escribe un peso entre 30 y 300 kg')
       expect(campoPeso()).toHaveAccessibleDescription(/Escribe un peso entre 30 y 300 kg, con un decimal como máximo\./)
       expect(localStorage.getItem(CLAVE_PESO)).toBeNull()
     })
@@ -249,15 +250,19 @@ describe('Mi plan', () => {
       await usuario.click(screen.getByRole('button', { name: 'Quitar del plan Core' }))
       const confirmacion = screen.getByRole('group', { name: 'Confirmar quitar Core' })
       expect(confirmacion).toHaveTextContent('Se perderán sus sesiones registradas.')
+      expect(within(confirmacion).getByRole('button', { name: 'Sí, quitar' })).toHaveFocus()
 
       await usuario.click(within(confirmacion).getByRole('button', { name: 'Cancelar' }))
       expect(tarjeta('Core')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Quitar del plan Core' })).toHaveFocus()
       expect(leerGuardado()).toHaveLength(2)
 
       await usuario.click(screen.getByRole('button', { name: 'Quitar del plan Core' }))
       await usuario.click(screen.getByRole('button', { name: 'Sí, quitar' }))
 
       expect(screen.queryByRole('heading', { level: 2, name: 'Core' })).not.toBeInTheDocument()
+      // La tarjeta desaparece: el foco pasa al título de la página
+      expect(screen.getByRole('heading', { level: 1, name: 'Mi plan' })).toHaveFocus()
       expect(leerGuardado().map((entrada) => entrada.id)).toEqual([3])
     })
 

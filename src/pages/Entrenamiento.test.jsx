@@ -144,7 +144,10 @@ describe('Entrenamiento', () => {
       await usuario.click(within(resumen()).getByRole('button', { name: 'Agregar a mi plan' }))
 
       expect(within(resumen()).getByText('Está en tu plan.')).toBeInTheDocument()
-      expect(within(resumen()).getByRole('link', { name: 'Ir a mi plan' })).toHaveAttribute('href', '/mi-plan')
+      const enlacePlan = within(resumen()).getByRole('link', { name: 'Ir a mi plan' })
+      expect(enlacePlan).toHaveAttribute('href', '/mi-plan')
+      // El botón desaparece: el foco pasa al enlace que lo reemplaza
+      expect(enlacePlan).toHaveFocus()
       expect(within(resumen()).queryByRole('button', { name: 'Agregar a mi plan' })).not.toBeInTheDocument()
       expect(JSON.parse(localStorage.getItem(CLAVE_PLAN))).toEqual([
         { id: 3, titulo: SALTO.titulo, categoria: 'cardio', duracionMinutos: 15, met: 11.8, sesiones: [] },
